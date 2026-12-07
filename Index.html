@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090610">
+<title>NGATBOLD | Official Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090610;--card:#171122;--purple:#9955ff;--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:white;overflow-x:hidden}
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;background:#090610ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{width:54px;height:54px;object-fit:contain;display:block}
+.logo img:not([src]),.logo img[src=""]{display:none}
+nav{display:flex;gap:25px}
+nav a{color:#ddd;text-decoration:none;font-size:13px;transition:.3s}
+nav a:hover,nav a.active{color:#bd8cff}
+.menu{display:none;font-size:27px;cursor:pointer}
+.btn{display:inline-block;padding:14px 23px;border:0;border-radius:9px;background:linear-gradient(90deg,#7939dc,#b45cff);color:white;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #9955ff55}
+.page{display:none;min-height:100vh;padding:115px 8% 60px;animation:pageIn .4s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#home{display:none;align-items:center;background:radial-gradient(circle at 80% 35%,#8735ff35,transparent 40%),radial-gradient(circle at 10% 90%,#d45cff15,transparent 35%)}
+#home.active{display:flex}
+.hero{width:100%;display:flex;align-items:center;justify-content:flex-start}
+.hero-content{max-width:700px}
+.tag{display:inline-block;padding:10px 18px;border:1px solid var(--purple);border-radius:30px;color:#c9a7ff;margin-bottom:25px;font-size:12px}
+.hero h1{font-size:clamp(40px,7vw,75px);line-height:1.08;font-weight:900}
+.hero h1 span{color:var(--purple)}
+.hero p{color:var(--muted);line-height:1.8;margin:25px 0;max-width:550px}
+
+.title{text-align:center;margin-bottom:45px}
+.title h2{font-size:34px;margin-bottom:12px}
+.title h2 span{color:var(--purple)}
+.title p{color:var(--muted);font-size:13px}
+#produk,#kontak{background:#0e0a18}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.product{background:var(--card);padding:18px;border:1px solid #ffffff15;border-radius:16px;transition:.35s;display:flex;flex-direction:column;overflow:hidden}
+.product:hover{transform:translateY(-8px);border-color:var(--purple);box-shadow:0 12px 30px #9955ff20}
+.product-image-wrap{overflow:hidden;border-radius:12px;margin-bottom:18px;background:#241a32}
+.product-image{width:100%;height:190px;display:block;object-fit:cover;transition:.4s}
+.product:hover .product-image{transform:scale(1.06)}
+.product h3{font-size:16px;margin-bottom:10px}
+.product p{color:var(--muted);font-size:12px;line-height:1.7;min-height:40px}
+.price{color:#c18cff;font-size:22px;font-weight:800;margin:18px 0}
+.product button{width:100%;margin-top:auto}
+.payment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.pay-card{background:var(--card);padding:25px;border:1px solid #ffffff15;border-radius:15px;text-align:center;transition:.3s}
+.pay-card:hover{border-color:var(--purple);transform:translateY(-5px)}
+.pay-icon{font-size:40px;margin-bottom:15px}
+.pay-card p{color:var(--muted);font-size:13px;line-height:1.8;margin-top:12px}
+.copy{margin-top:15px;padding:10px 16px;border-radius:8px;border:1px solid var(--purple);background:#9955ff20;color:white;cursor:pointer}
+.qris{width:100%;max-width:240px;background:white;padding:8px;border-radius:10px;margin:18px auto;display:block}
+.contact-box{max-width:600px;margin:auto;text-align:center;background:var(--card);padding:40px 25px;border-radius:18px;border:1px solid #ffffff15}
+.contact-box p{color:var(--muted);font-size:13px;line-height:1.8;margin:18px 0 25px}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.telegram{background:#168bd0}
+.popup{display:none;position:fixed;inset:0;z-index:2000;background:#000c;backdrop-filter:blur(9px);justify-content:center;align-items:center;padding:15px}
+.popup.show{display:flex;animation:fade .3s ease}
+.popup-content{position:relative;background:#171122;border:1px solid var(--purple);border-radius:18px;padding:28px 22px;width:100%;max-width:430px;max-height:85vh;overflow-y:auto}
+.popup-content h2{text-align:center;color:#c39aff;font-size:23px}
+.subtitle{text-align:center;color:var(--muted);font-size:12px;margin:10px 0 22px}
+.close{position:absolute;top:14px;right:14px;background:#30213f;color:white;border:0;border-radius:7px;padding:8px 11px;cursor:pointer}
+.joki-option,.payment-option{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#241a32;border:1px solid #ffffff15;border-radius:9px;margin-bottom:9px;cursor:pointer;transition:.2s;font-size:13px}
+.joki-option:hover,.payment-option:hover{border-color:var(--purple)}
+.joki-option.active,.payment-option.active{border-color:var(--purple);background:#9955ff30}
+.joki-option strong{color:#c59aff}
+.checkout-info{background:#241a32;padding:18px;border-radius:12px;margin-top:18px}
+.checkout-info p{color:var(--muted);font-size:12px;margin-bottom:7px}
+.checkout-info h3{margin-bottom:15px}
+.checkout-info .price{margin:8px 0}
+.order-btn{width:100%;margin-top:12px}
+.payment-detail{background:#241a32;padding:15px;border-radius:10px;margin-top:12px;text-align:center}
+.payment-detail p{font-size:12px;color:var(--muted);line-height:1.8}
+.payment-detail h3{margin:10px 0}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff15}
+footer span{color:var(--purple)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:768px){
+ header{padding:16px 6%}.menu{display:block}
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#171122;padding:25px 8%;flex-direction:column;gap:15px}
+ nav.show{display:flex}
+ .page{padding:105px 6% 50px}
+ #home.active{min-height:100vh}
+ .title h2{font-size:28px}
+ .hero{justify-content:center;text-align:center}
+ .hero p{margin:20px auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" aria-label="NGATBOLD Beranda"><img id="customLogo" src="" alt="Logo NGATBOLD"></a>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <nav id="navbar">
+    <a href="#home" data-page="home" class="active">Beranda</a>
+    <a href="#produk" data-page="produk">Produk</a>
+    <a href="#pembayaran" data-page="pembayaran">Pembayaran</a>
+    <a href="#kontak" data-page="kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="tag">✦ OFFICIAL DIGITAL STORE</div>
+      <h1>WELCOME TO<br><span>NGATBOLD.</span></h1>
+      <p>Tempat belanja produk digital dengan harga terjangkau, pelayanan mudah dan proses pemesanan praktis. Temukan kebutuhan digitalmu di sini!</p>
+      <button class="btn" onclick="goPage('produk')">MULAI BELANJA →</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="produk">
+  <div class="title">
+    <h2>OUR <span>PRODUCTS</span></h2>
+    <p>Pilih produk favoritmu sekarang.</p>
+  </div>
+
+  <div class="grid">
+    <div class="product">
+      <div class="product-image-wrap">
+        <img id="logoProduk1" class="product-image" src="assets/website-apk-badak.png" alt="Logo APK Badak dan Website Badak">
+      </div>
+      <h3>APK BADAK & WEBSITE BADAK</h3>
+      <p>Pilih APK Badak atau Website Badak melalui pilihan produk.</p>
+      <div class="price">Mulai Rp500</div>
+      <button class="btn" onclick="bukaProdukDigital()">LIHAT PRODUK →</button>
+    </div>
+
+    <div class="product">
+      <div class="product-image-wrap">
+        <img id="logoProduk2" class="product-image" src="assets/file-badak.png" alt="Logo File Badak">
+      </div>
+      <h3>FILE BADAK</h3>
+      <p>Produk file digital.</p>
+      <div class="price">Rp5.000</div>
+      <button class="btn" onclick="buy('File Badak',5000)">ORDER SEKARANG</button>
+    </div>
+
+    <div class="product">
+      <div class="product-image-wrap">
+        <img id="logoProduk3" class="product-image" src="assets/joki-kontak.png" alt="Logo Joki Kontak">
+      </div>
+      <h3>JOKI KONTAK</h3>
+      <p>Pilih paket durasi sesuai kebutuhanmu.</p>
+      <div class="price">Mulai Rp500</div>
+      <button class="btn" onclick="bukaJoki()">LIHAT PAKET →</button>
+    </div>
+
+    <div class="product">
+      <div class="product-image-wrap">
+        <img id="logoProduk4" class="product-image" src="assets/jasa-pembuatan-website.png" alt="Logo Jasa Pembuatan Website">
+      </div>
+      <h3>JASA PEMBUATAN WEBSITE</h3>
+      <p>Pilih layanan Website Payment, Website Badak, atau Sebar Store.</p>
+      <div class="price">Mulai Rp5.000</div>
+      <button class="btn" onclick="bukaJasaWebsite()">LIHAT LAYANAN →</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="pembayaran">
+  <div class="title">
+    <h2>METODE <span>PEMBAYARAN</span></h2>
+    <p>Metode pembayaran resmi NGATBOLD.</p>
+  </div>
+  <div class="payment-grid">
+    <div class="pay-card">
+      <div class="pay-icon">💳</div>
+      <h3>DANA</h3>
+      <p>081534077747<br>Atas Nama:<br><strong>PANDU AURIZA HUTASUHUT</strong></p>
+      <button class="copy" onclick="copyText('081534077747')">SALIN NOMOR</button>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">💰</div>
+      <h3>GOPAY</h3>
+      <p>081534077747</p>
+      <button class="copy" onclick="copyText('081534077747')">SALIN NOMOR</button>
+    </div>
+    <div class="pay-card">
+      <div class="pay-icon">📲</div>
+      <h3>QRIS ALLPAYMENT</h3>
+      <p>Scan QRIS untuk melakukan pembayaran.</p>
+      <img class="qris" src="https://imagetourls.com/id/v?u=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2F11p3gOvcr.jpg" alt="QRIS NGATBOLD">
+      <a class="btn" href="https://imagetourls.com/id/v?u=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2F11p3gOvcr.jpg" target="_blank" rel="noopener">LIHAT QRIS</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="kontak">
+  <div class="title">
+    <h2>HUBUNGI <span>KAMI</span></h2>
+    <p>Admin NGATBOLD siap membantu pemesananmu.</p>
+  </div>
+  <div class="contact-box">
+    <h2>NGATBOLD OFFICIAL</h2>
+    <p>Terima kasih telah mengunjungi NGATBOLD. Hubungi admin melalui kontak resmi kami untuk pemesanan dan informasi lebih lanjut.</p>
+    <div class="contact-links">
+      <a class="btn" href="https://wa.me/6281534077747" target="_blank" rel="noopener">WHATSAPP</a>
+      <a class="btn telegram" href="https://t.me/ngat212" target="_blank" rel="noopener">TELEGRAM</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 <span>NGATBOLD</span> | All Rights Reserved.</footer>
+
+<!-- POPUP APK / WEBSITE BADAK -->
+<div class="popup" id="produkDigitalPopup">
+  <div class="popup-content">
+    <button class="close" onclick="tutupPopup('produkDigitalPopup')">✕</button>
+    <h2>PILIH PRODUK</h2>
+    <p class="subtitle">Pilih produk yang ingin kamu pesan.</p>
+    <div class="joki-option" onclick="buy('APK Badak',500)">
+      <span>📱 APK Badak</span><strong>Rp500</strong>
+    </div>
+    <div class="joki-option" onclick="buy('Website Badak',3000)">
+      <span>🌐 Website Badak</span><strong>Rp3.000</strong>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP JOKI -->
+<div class="popup" id="jokiPopup">
+  <div class="popup-content">
+    <button class="close" onclick="tutupPopup('jokiPopup')">✕</button>
+    <h2>JOKI KONTAK</h2>
+    <p class="subtitle">Pilih paket sesuai kebutuhanmu.</p>
+    <div id="pilihanJoki"></div>
+    <div class="price" id="hargaPilihan">Rp500</div>
+    <button class="btn order-btn" onclick="orderJoki()">ORDER SEKARANG</button>
+  </div>
+</div>
+
+<!-- POPUP JASA WEBSITE -->
+<div class="popup" id="jasaWebsitePopup">
+  <div class="popup-content">
+    <button class="close" onclick="tutupPopup('jasaWebsitePopup')">✕</button>
+    <h2>JASA PEMBUATAN WEBSITE</h2>
+    <p class="subtitle">Pilih layanan yang ingin kamu pesan.</p>
+    <div class="joki-option" onclick="buy('Website Payment',5000)">
+      <span>💳 Website Payment</span><strong>Rp5.000</strong>
+    </div>
+    <div class="joki-option" onclick="buy('Website Badak',5000)">
+      <span>🦏 Website Badak</span><strong>Rp5.000</strong>
+    </div>
+    <div class="joki-option" onclick="buy('Sebar Store',10000)">
+      <span>🛍️ Sebar Store</span><strong>Rp10.000</strong>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP CHECKOUT -->
+<div class="popup" id="checkoutPopup">
+  <div class="popup-content">
+    <button class="close" onclick="tutupPopup('checkoutPopup')">✕</button>
+    <h2>CHECKOUT</h2>
+    <p class="subtitle">Periksa pesanan sebelum membayar.</p>
+    <div class="checkout-info">
+      <p>Produk:</p>
+      <h3 id="checkoutProduk">-</h3>
+      <p>Total pembayaran:</p>
+      <h2 class="price" id="checkoutHarga">Rp0</h2>
+    </div>
+    <h3 style="margin:20px 0 12px">Pilih Pembayaran</h3>
+    <div class="payment-option" onclick="pilihPayment('DANA')"><span>💳 DANA</span><strong>DANA</strong></div>
+    <div class="payment-option" onclick="pilihPayment('GOPAY')"><span>💰 GoPay</span><strong>GOPAY</strong></div>
+    <div class="payment-option" onclick="pilihPayment('QRIS')"><span>📲 QRIS Allpayment</span><strong>QRIS</strong></div>
+    <div id="detailPayment"></div>
+    <button class="btn order-btn" onclick="konfirmasiBayar()">KONFIRMASI PEMBAYARAN</button>
+  </div>
+</div>
+
+<script>
+// CUSTOM LOGO HEADER (OPSIONAL)
+// Isi dengan link logo header jika ingin menampilkan logo di bagian navigasi.
+const CUSTOM_LOGO_URL = '';
+const customLogo = document.getElementById('customLogo');
+if (CUSTOM_LOGO_URL.trim()) {
+  customLogo.src = CUSTOM_LOGO_URL.trim();
+} else {
+  customLogo.style.display = 'none';
+}
+
+// CUSTOM LOGO UNTUK 4 PRODUK
+// Ganti isi tanda kutip dengan link gambar masing-masing produk.
+// Jika dikosongkan, website memakai gambar bawaan dari folder assets.
+const CUSTOM_PRODUCT_LOGOS = {
+  apkWebsiteBadak: 'https://cdn.imagetourls.com/uploads/tyImg/jlBdYfeX.png', // Logo produk 1: APK Badak & Website Badak
+  fileBadak: 'https://cdn.imagetourls.com/uploads/tyImg/zVxVkVjG.png',       // Logo produk 2: File Badak
+  jokiKontak: 'https://cdn.imagetourls.com/uploads/tyImg/4KwTTXI4.png',      // Logo produk 3: Joki Kontak
+  jasaWebsite: 'https://cdn.imagetourls.com/uploads/tyImg/WkHA7E8O.png'      // Logo produk 4: Jasa Pembuatan Website
+};
+
+const productLogoElements = {
+  apkWebsiteBadak: document.getElementById('logoProduk1'),
+  fileBadak: document.getElementById('logoProduk2'),
+  jokiKontak: document.getElementById('logoProduk3'),
+  jasaWebsite: document.getElementById('logoProduk4')
+};
+
+Object.entries(CUSTOM_PRODUCT_LOGOS).forEach(([key, url]) => {
+  if (url.trim() && productLogoElements[key]) {
+    productLogoElements[key].src = url.trim();
+  }
+});
+
+function goPage(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('nav a').forEach(link=>{
+    link.classList.toggle('active',link.dataset.page===page);
+  });
+  closeMenu();
+  if(location.hash!=='#'+page) history.replaceState(null,'','#'+page);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){document.getElementById('navbar').classList.toggle('show')}
+function closeMenu(){document.getElementById('navbar').classList.remove('show')}
+
+document.querySelectorAll('nav a').forEach(link=>{
+  link.addEventListener('click',function(e){
+    e.preventDefault();
+    goPage(this.dataset.page);
+  });
+});
+
+const paketJoki=[
+  ["1 Hari",500],["2 Hari",1000],["3 Hari",1500],["4 Hari",2000],
+  ["5 Hari",2500],["6 Hari",3000],["7 Hari",3500],
+  ["14 Hari",7000],["1 Bulan",10000],["Permanen",12000]
+];
+
+let paketTerpilih=0;
+let pesanan={produk:"",harga:0,pembayaran:""};
+
+function bukaProdukDigital(){document.getElementById('produkDigitalPopup').classList.add('show')}
+function bukaJasaWebsite(){document.getElementById('jasaWebsitePopup').classList.add('show')}
+function tutupPopup(id){document.getElementById(id).classList.remove('show')}
+
+function bukaJoki(){
+  paketTerpilih=0;
+  document.getElementById('jokiPopup').classList.add('show');
+  tampilkanPaket();
+}
+
+function tampilkanPaket(){
+  document.getElementById('pilihanJoki').innerHTML=paketJoki.map((paket,index)=>`
+    <div class="joki-option ${index===paketTerpilih?'active':''}" onclick="pilihJoki(${index})">
+      <span>${paket[0]}</span>
+      <strong>Rp${paket[1].toLocaleString('id-ID')}</strong>
+    </div>
+  `).join('');
+  document.getElementById('hargaPilihan').innerText='Rp'+paketJoki[paketTerpilih][1].toLocaleString('id-ID');
+}
+
+function pilihJoki(index){paketTerpilih=index;tampilkanPaket()}
+
+function orderJoki(){
+  const paket=paketJoki[paketTerpilih];
+  tutupPopup('jokiPopup');
+  bukaCheckout('Joki Kontak - '+paket[0],paket[1]);
+}
+
+function buy(nama,harga){
+  tutupPopup('produkDigitalPopup');
+  tutupPopup('jasaWebsitePopup');
+  tutupPopup('jokiPopup');
+  bukaCheckout(nama,harga);
+}
+
+function bukaCheckout(nama,harga){
+  pesanan={produk:nama,harga:Number(harga),pembayaran:""};
+  document.getElementById('checkoutProduk').innerText=nama;
+  document.getElementById('checkoutHarga').innerText='Rp'+Number(harga).toLocaleString('id-ID');
+  document.getElementById('detailPayment').innerHTML='';
+  document.querySelectorAll('.payment-option').forEach(el=>el.classList.remove('active'));
+  document.getElementById('checkoutPopup').classList.add('show');
+}
+
+function pilihPayment(metode){
+  pesanan.pembayaran=metode;
+  document.querySelectorAll('.payment-option').forEach(el=>el.classList.remove('active'));
+  const index={DANA:0,GOPAY:1,QRIS:2}[metode];
+  document.querySelectorAll('.payment-option')[index].classList.add('active');
+
+  let detail='';
+  if(metode==='DANA'){
+    detail=`<div class="payment-detail"><p>Transfer DANA:</p><h3>081534077747</h3><p>Atas Nama: PANDU AURIZA HUTASUHUT</p><button class="copy" onclick="copyText('081534077747')">SALIN NOMOR</button></div>`;
+  } else if(metode==='GOPAY'){
+    detail=`<div class="payment-detail"><p>Transfer GoPay:</p><h3>081534077747</h3><button class="copy" onclick="copyText('081534077747')">SALIN NOMOR</button></div>`;
+  } else {
+    detail=`<div class="payment-detail"><p>Scan QRIS untuk pembayaran:</p><img class="qris" src="https://imagetourls.com/id/v?u=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FlHyvIyij.png" alt="QRIS NGATBOLD"><a class="btn" target="_blank" rel="noopener" href="https://imagetourls.com/id/v?u=https%3A%2F%2Fcdn.imagetourls.com%2Fuploads%2FtyImg%2FlHyvIyij.png">BUKA QRIS</a></div>`;
+  }
+  document.getElementById('detailPayment').innerHTML=detail;
+}
+
+function konfirmasiBayar(){
+  if(!pesanan.pembayaran){alert('Silakan pilih metode pembayaran terlebih dahulu!');return}
+  const pesan=`Halo Admin NGATBOLD!\n\nSaya ingin konfirmasi pesanan:\n\nProduk: ${pesanan.produk}\nHarga: Rp${pesanan.harga.toLocaleString('id-ID')}\nMetode Pembayaran: ${pesanan.pembayaran}\n\nSaya akan mengirimkan bukti pembayaran.\nMohon diperiksa dan diproses.\n\nTerima kasih!`;
+  window.open('https://wa.me/6281534077747?text='+encodeURIComponent(pesan),'_blank');
+}
+
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>alert('Nomor berhasil disalin!')).catch(()=>salinManual(text));
+  }else salinManual(text);
+}
+function salinManual(text){
+  const input=document.createElement('textarea');
+  input.value=text;document.body.appendChild(input);input.select();
+  document.execCommand('copy');input.remove();alert('Nomor berhasil disalin!');
+}
+
+document.querySelectorAll('.popup').forEach(popup=>{
+  popup.addEventListener('click',function(e){
+    if(e.target===this)this.classList.remove('show');
+  });
+});
+
+const awal=location.hash.replace('#','');
+goPage(['home','produk','pembayaran','kontak'].includes(awal)?awal:'home');
+</script>
+</body>
+</html>
